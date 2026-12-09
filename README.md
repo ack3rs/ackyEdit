@@ -27,7 +27,7 @@ select with Shift, copy, paste, save. No modes, no plugins, no surprises.
 - **Modeless editing** with familiar keys, undo/redo, find, and replace.
 - **Clipboard that just works** — copy goes to the system clipboard through the terminal *and*
   the OS at the same time; paste is verbatim (no staircase indentation). [How it works](#clipboard)
-- **Syntax highlighting** for **Go**, **shell scripts** (sh/bash/zsh) and **`.env`** files, in
+- **Syntax highlighting** for **Go**, **shell scripts** (sh/bash/zsh), **YAML** and **`.env`** files, in
   DOS-palette colours. [Details](#syntax-highlighting)
 - **Unicode-aware** — accents, CJK and emoji (including skin tones and ZWJ sequences) move and
   delete as single characters.
@@ -118,17 +118,23 @@ On Linux, `wl-copy`/`wl-paste`, `xclip` or `xsel` are used when available.
 | Language | Files |
 |---|---|
 | Go | `*.go` |
+| YAML | `*.yaml`, `*.yml` |
 | Shell | `*.sh`, `*.bash`, `*.zsh`, `*.ksh`, `.bashrc`, `.zshrc`, `.profile` and friends, or any file starting with a `#!` line for `sh`, `bash`, `zsh`, `ksh` or `dash` (including `#!/usr/bin/env bash`) |
 | `.env` | `.env`, `.env.*` (e.g. `.env.local`), `*.env`, and ackyEdit's own `.ackyedit` |
 
-Go and shell share one colour scheme: keywords yellow, builtins and types white, strings green,
-numbers and `$variables` magenta, comments cyan. Multi-line Go block comments and raw strings, and
-multi-line shell strings, are tracked correctly even when their first line is scrolled off screen.
+Go, shell and YAML share one colour scheme: keywords yellow, builtins, types and YAML keys white,
+strings green, numbers, `$variables` and YAML anchors/aliases/tags magenta, comments cyan. YAML
+`true`/`false`/`null`, `---` and block-scalar markers (`|`, `>`) are yellow. Multi-line constructs —
+Go block comments and raw strings, shell strings, YAML `|`/`>` blocks — are tracked correctly even
+when their first line is scrolled off screen.
 A new, untitled file picks up shell highlighting as soon as you type a `#!/bin/bash` line.
 
 <p align="center">
   <img src="docs/images/go.svg" alt="Go highlighting" width="410">
   <img src="docs/images/shell.svg" alt="Shell highlighting" width="410">
+</p>
+<p align="center">
+  <img src="docs/images/yaml.svg" alt="YAML highlighting" width="410">
 </p>
 
 ### `.env` files
@@ -191,7 +197,7 @@ DOS names: `black`, `blue`, `green`, `cyan`, `red`, `magenta`, `brown`, `lightgr
 | `color.dialog.button` / `color.dialog.button.selected` | black on grey / white on black | |
 | `color.shadow` | `#555555 on #000000` | Drop shadows |
 | `color.env.key`, `.value`, `.string`, `.var`, `.comment`, `.error`, `.export` | yellow, white, green, magenta, cyan, red, grey | `.env` highlighting (background follows `color.text`) |
-| `color.syntax.keyword`, `.type`, `.string`, `.number`, `.comment`, `.var`, `.key` | yellow, white, green, magenta, cyan, magenta, white | Go and shell highlighting (`.key` = shell `NAME=` assignments) |
+| `color.syntax.keyword`, `.type`, `.string`, `.number`, `.comment`, `.var`, `.key` | yellow, white, green, magenta, cyan, magenta, white | Go, shell and YAML highlighting (`.key` = YAML keys and shell `NAME=` assignments) |
 
 ## Terminal notes
 
@@ -214,7 +220,7 @@ internal/buffer             text storage, undo/redo, search, load/save
 internal/editor             UI: drawing, keys, menus, dialogs, grapheme-aware cursor
 internal/clipboard          OSC 52 + pbcopy/pbpaste bridge
 internal/config             ~/.ackyedit parsing, colours, key specs
-internal/syntax             highlighters: .env, Go, shell
+internal/syntax             highlighters: .env, Go, shell, YAML
 docs/superpowers/specs      design notes
 docs/images                 logo and screenshots
 .github/workflows           CI: test, cross-compile, release + Homebrew tap on tags

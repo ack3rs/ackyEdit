@@ -69,6 +69,8 @@ func TestFor(t *testing.T) {
 		{"script", "#!/usr/bin/env bash", shellHL{}},
 		{"script", "#!/bin/zsh -e", shellHL{}},
 		{"", "#!/bin/sh", shellHL{}},
+		{"config.yaml", "", yamlHL{}},
+		{".github/workflows/build.yml", "", yamlHL{}},
 		{"notes.txt", "hello", nil},
 		{"tool", "#!/usr/bin/env python3", nil},
 	} {
@@ -76,4 +78,38 @@ func TestFor(t *testing.T) {
 			t.Errorf("For(%q, %q) = %T, want %T", c.path, c.first, got, c.want)
 		}
 	}
+}
+
+func TestYAML(t *testing.T) {
+	runLines(t, yamlHL{}, []hlCase{
+		{"%YAML 1.2", "kkkkkkkkk"},
+		{"---", "kkk"},
+		{"# settings", "##########"},
+		{"name: ackyEdit   # the app", "KKKK.............#########"},
+		{"port: 8080", "KKKK..nnnn"},
+		{"ratio: -1.5e3", "KKKKK..nnnnnn"},
+		{"debug: true", "KKKKK..kkkk"},
+		{"empty: ~", "KKKKK..k"},
+		{`title: "a: b # c"`, `KKKKK..ssssssssss`},
+		{`quote: 'it''s'`, `KKKKK..sssssss`},
+		{"url: http://x.com/#frag", "KKK...................."},
+		{"base: &base", "KKKK..$$$$$"},
+		{"  <<: *base", "..KK..$$$$$"},
+		{"tag: !!str 42", "KKK..$$$$$.nn"},
+		{"list:", "KKKK."},
+		{"  - one", "......."},
+		{"  - key: 2", "....KKK..n"},
+		{"  - - nested", "............"},
+		{"flow: [1, two, true]", "KKKK...n.......kkkk."},
+		{"map: {a: 1, b: no}", "KKK...K..n..K..kk."},
+		{`"quoted key": v`, `KKKKKKKKKKKK...`},
+		{"script: |", "KKKKKK..k"},
+		{"  echo hi: there # not a comment", "..ssssssssssssssssssssssssssssss"},
+		{"", ""},
+		{"  more text", "..sssssssss"},
+		{"next: >- # folded", "KKKK..kk.########"},
+		{"  folded text", "..sssssssssss"},
+		{"after: 1", "KKKKK..n"},
+		{"...", "kkk"},
+	})
 }

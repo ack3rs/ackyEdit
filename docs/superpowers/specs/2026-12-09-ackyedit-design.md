@@ -22,7 +22,7 @@ The one thing it must get right: copy and paste with the terminal/system clipboa
   `tab.width`, `auto.indent`, `truecolor`. Bad lines produce a status-bar warning, never a crash.
 
 ## Non-goals
-Mouse, large files, multiple open files, word wrap, highlighting beyond Go/shell/.env,
+Mouse, large files, multiple open files, word wrap, highlighting beyond Go/shell/YAML/.env,
 per-project config (possible later).
 
 ## Approach

@@ -94,7 +94,28 @@ func TestScreenshots(t *testing.T) {
 		"  fi",
 		"done",
 	}, "\n")), 0o644)
-	files := map[string]string{"editor.svg": sample, "menu.svg": sample, "dialog.svg": sample, "go.svg": goSample, "shell.svg": shSample}
+	yamlSample := filepath.Join(t.TempDir(), "service.yaml")
+	os.WriteFile(yamlSample, []byte(strings.Join([]string{
+		"# deployment settings",
+		"---",
+		"name: ackyedit-demo",
+		"replicas: 3",
+		"debug: false",
+		"timeout: 2.5   # seconds",
+		"defaults: &defaults",
+		"  region: \"eu-west-2\"",
+		"  tags: [web, 'blue', 42]",
+		"production:",
+		"  <<: *defaults",
+		"  owner: ~",
+		"  startup: |",
+		"    echo \"starting\"",
+		"    exec ./server --port 8080",
+		"  ports:",
+		"    - 8080",
+		"    - 8443",
+	}, "\n")), 0o644)
+	files := map[string]string{"yaml.svg": yamlSample, "editor.svg": sample, "menu.svg": sample, "dialog.svg": sample, "go.svg": goSample, "shell.svg": shSample}
 	shots = append(shots,
 		struct {
 			name  string
@@ -106,6 +127,11 @@ func TestScreenshots(t *testing.T) {
 			setup func(e *Editor)
 			after func(e *Editor)
 		}{"shell.svg", func(e *Editor) { e.cur = buffer.Pos{Line: 4, Col: 0} }, nil},
+		struct {
+			name  string
+			setup func(e *Editor)
+			after func(e *Editor)
+		}{"yaml.svg", func(e *Editor) { e.cur = buffer.Pos{Line: 2, Col: 6} }, nil},
 	)
 	for _, sh := range shots {
 		e, s := newTestEditor(t, files[sh.name])

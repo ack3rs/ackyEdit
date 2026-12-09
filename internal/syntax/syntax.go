@@ -45,6 +45,8 @@ func For(path, firstLine string) Highlighter {
 		return envHL{}
 	case strings.HasSuffix(base, ".go"):
 		return goHL{}
+	case strings.HasSuffix(base, ".yaml"), strings.HasSuffix(base, ".yml"):
+		return yamlHL{}
 	case isShellName(base), isShellShebang(firstLine):
 		return shellHL{}
 	}
