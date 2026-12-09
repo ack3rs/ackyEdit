@@ -11,9 +11,16 @@ import (
 	"ackyedit/internal/editor"
 )
 
+// version is set at build time: -ldflags "-X main.version=v1.2.3"
+var version = "dev"
+
 func main() {
+	if len(os.Args) == 2 && (os.Args[1] == "-v" || os.Args[1] == "--version") {
+		fmt.Println("ackyedit", version)
+		return
+	}
 	if len(os.Args) > 2 || (len(os.Args) == 2 && (os.Args[1] == "-h" || os.Args[1] == "--help")) {
-		fmt.Fprintln(os.Stderr, "usage: ackyedit [file]")
+		fmt.Fprintln(os.Stderr, "usage: ackyedit [file]\n       ackyedit --version")
 		os.Exit(2)
 	}
 	path := ""

@@ -36,7 +36,18 @@ select with Shift, copy, paste, save. No modes, no plugins, no surprises.
 
 ## Install
 
-Requires Go 1.24 or newer.
+**Pre-built binaries** for macOS (Apple Silicon & Intel) and Linux (x86-64 & ARM64) are attached
+to each [GitHub release](https://github.com/ack3rs/ackyEdit/releases). Unpack and put `ackyedit`
+on your `PATH`:
+
+```sh
+tar -xzf ackyedit-v1.0.0-darwin-arm64.tar.gz
+sudo mv ackyedit-v1.0.0-darwin-arm64/ackyedit /usr/local/bin/
+```
+
+(macOS may quarantine a downloaded binary; clear it with `xattr -d com.apple.quarantine /usr/local/bin/ackyedit`.)
+
+**From source** (Go 1.24 or newer):
 
 ```sh
 git clone https://github.com/ack3rs/ackyEdit.git && cd ackyEdit
@@ -200,6 +211,7 @@ internal/config             ~/.ackyedit parsing, colours, key specs
 internal/syntax             highlighters: .env, Go, shell
 docs/superpowers/specs      design notes
 docs/images                 logo and screenshots
+.github/workflows           CI: test, cross-compile, release on tags
 ```
 
 Built on [tcell](https://github.com/gdamore/tcell) for terminal handling and
@@ -208,9 +220,24 @@ Built on [tcell](https://github.com/gdamore/tcell) for terminal handling and
 ## Development
 
 ```sh
+make               # build ./ackyedit for this machine
 make test          # run all tests (the UI is tested on tcell's simulated screen)
-make build         # build ./ackyedit
+make vet           # go vet + gofmt check
+make dist          # macOS + Linux, amd64 + arm64 → dist/*.tar.gz + SHA256SUMS
 make screenshots   # regenerate docs/images/*.svg from the real renderer
+```
+
+`make dist` stamps the version from `git describe` (see `ackyedit --version`); override it with
+`make dist VERSION=v1.2.3`. Binaries are static (`CGO_ENABLED=0`) and need nothing installed.
+
+### CI and releases
+
+[`.github/workflows/build.yml`](.github/workflows/build.yml) runs on every push and pull request:
+tests on Linux and macOS, then `make dist`, uploading the archives as a build artifact.
+Pushing a version tag publishes a GitHub release with the archives attached:
+
+```sh
+git tag v1.0.0 && git push origin v1.0.0
 ```
 
 The screenshots are produced by the editor's own drawing code, so they can't drift from what
