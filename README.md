@@ -36,6 +36,12 @@ select with Shift, copy, paste, save. No modes, no plugins, no surprises.
 
 ## Install
 
+**Homebrew** (macOS and Linux):
+
+```sh
+brew install ack3rs/tap/ackyedit
+```
+
 **Pre-built binaries** for macOS (Apple Silicon & Intel) and Linux (x86-64 & ARM64) are attached
 to each [GitHub release](https://github.com/ack3rs/ackyEdit/releases). Unpack and put `ackyedit`
 on your `PATH`:
@@ -211,7 +217,8 @@ internal/config             ~/.ackyedit parsing, colours, key specs
 internal/syntax             highlighters: .env, Go, shell
 docs/superpowers/specs      design notes
 docs/images                 logo and screenshots
-.github/workflows           CI: test, cross-compile, release on tags
+.github/workflows           CI: test, cross-compile, release + Homebrew tap on tags
+scripts/homebrew-formula.sh generates the Homebrew formula for a release
 ```
 
 Built on [tcell](https://github.com/gdamore/tcell) for terminal handling and
@@ -234,11 +241,17 @@ make screenshots   # regenerate docs/images/*.svg from the real renderer
 
 [`.github/workflows/build.yml`](.github/workflows/build.yml) runs on every push and pull request:
 tests on Linux and macOS, then `make dist`, uploading the archives as a build artifact.
-Pushing a version tag publishes a GitHub release with the archives attached:
+Pushing a version tag publishes a GitHub release with the archives attached, then updates the
+formula in [ack3rs/homebrew-tap](https://github.com/ack3rs/homebrew-tap):
 
 ```sh
-git tag v1.0.0 && git push origin v1.0.0
+git tag v1.0.1 && git push origin v1.0.1
 ```
+
+The tap update needs a repository secret `HOMEBREW_TAP_TOKEN`: a fine-grained personal access
+token with **Contents: read and write** on `ack3rs/homebrew-tap`. Without it the step is skipped
+with a warning, and you can update the tap by hand with
+`scripts/homebrew-formula.sh vX.Y.Z dist/SHA256SUMS > Formula/ackyedit.rb`.
 
 The screenshots are produced by the editor's own drawing code, so they can't drift from what
 the program actually looks like.
