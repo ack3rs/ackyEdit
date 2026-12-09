@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" font-family="'DejaVu Sans Mono','Menlo','Consolas',monospace">
+  <title>ackyEdit</title>
+  <!-- DOS drop shadow -->
+  <rect x="28" y="28" width="600" height="196" fill="#000000"/>
+  <!-- window -->
+  <rect x="8" y="8" width="600" height="196" fill="#0000AA"/>
+  <!-- menu bar -->
+  <rect x="8" y="8" width="600" height="30" fill="#AAAAAA"/>
+  <text x="24" y="29" font-size="17" fill="#000000" xml:space="preserve"><tspan fill="#FFFFFF">F</tspan>ile  <tspan fill="#FFFFFF">E</tspan>dit  <tspan fill="#FFFFFF">S</tspan>earch  <tspan fill="#FFFFFF">O</tspan>ptions</text>
+  <text x="590" y="29" font-size="17" fill="#000000" text-anchor="end"><tspan fill="#FFFFFF">H</tspan>elp</text>
+  <!-- frame -->
+  <rect x="22" y="56" width="572" height="124" fill="none" stroke="#AAAAAA" stroke-width="2"/>
+  <rect x="252" y="46" width="112" height="22" fill="#AAAAAA"/>
+  <text x="308" y="63" font-size="16" fill="#0000AA" text-anchor="middle">ACKY.EDT</text>
+  <!-- wordmark -->
+  <text x="56" y="140" font-size="72" font-weight="bold" letter-spacing="2"><tspan fill="#FFFF55">acky</tspan><tspan fill="#FFFFFF">Edit</tspan></text>
+  <rect x="420" y="146" width="40" height="8" fill="#FFFFFF">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.06s" repeatCount="indefinite"/>
+  </rect>
+  <text x="58" y="170" font-size="16" fill="#55FFFF">the MS-DOS editor, rebuilt in Go</text>
+  <!-- status line -->
+  <rect x="8" y="186" width="600" height="18" fill="#00AAAA"/>
+  <text x="18" y="200" font-size="13" fill="#000000">&lt;F1=Help&gt;  Ctrl+Space=Menu  Ctrl+S=Save  Ctrl+X=Save &amp; Exit</text>
+  <text x="598" y="200" font-size="13" fill="#000000" text-anchor="end">Line:1  Col:9</text>
+</svg>
