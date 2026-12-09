@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="498" viewBox="0 0 828 498">
+<rect width="828" height="498" rx="10" fill="#1d1f21"/>
+<circle cx="20" cy="15" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="15" r="6" fill="#febc2e"/>
+<circle cx="60" cy="15" r="6" fill="#28c840"/>
+<g transform="translate(14 37)" font-family="'DejaVu Sans Mono','Menlo','Consolas',monospace" font-size="16">
+<rect x="0" y="0" width="801" height="21" fill="#AAAAAA"/>
+<rect x="0" y="20" width="351" height="21" fill="#0000AA"/><rect x="350" y="20" width="91" height="21" fill="#AAAAAA"/><rect x="440" y="20" width="361" height="21" fill="#0000AA"/>
+<rect x="0" y="40" width="791" height="21" fill="#0000AA"/><rect x="790" y="40" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="60" width="791" height="21" fill="#0000AA"/><rect x="790" y="60" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="80" width="791" height="21" fill="#0000AA"/><rect x="790" y="80" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="100" width="791" height="21" fill="#0000AA"/><rect x="790" y="100" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="120" width="791" height="21" fill="#0000AA"/><rect x="790" y="120" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="140" width="791" height="21" fill="#0000AA"/><rect x="790" y="140" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="160" width="791" height="21" fill="#0000AA"/><rect x="790" y="160" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="180" width="791" height="21" fill="#0000AA"/><rect x="790" y="180" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="200" width="791" height="21" fill="#0000AA"/><rect x="790" y="200" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="220" width="791" height="21" fill="#0000AA"/><rect x="790" y="220" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="240" width="791" height="21" fill="#0000AA"/><rect x="790" y="240" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="260" width="791" height="21" fill="#0000AA"/><rect x="790" y="260" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="280" width="791" height="21" fill="#0000AA"/><rect x="790" y="280" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="300" width="791" height="21" fill="#0000AA"/><rect x="790" y="300" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="320" width="791" height="21" fill="#0000AA"/><rect x="790" y="320" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="340" width="791" height="21" fill="#0000AA"/><rect x="790" y="340" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="360" width="791" height="21" fill="#0000AA"/><rect x="790" y="360" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="380" width="791" height="21" fill="#0000AA"/><rect x="790" y="380" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="400" width="11" height="21" fill="#0000AA"/><rect x="10" y="400" width="781" height="21" fill="#AAAAAA"/><rect x="790" y="400" width="11" height="21" fill="#0000AA"/>
+<rect x="0" y="420" width="801" height="21" fill="#00AAAA"/>
+<text x="20" y="15" fill="#FFFFFF">F</text><text x="30 40 50" y="15" fill="#000000">ile</text><text x="80" y="15" fill="#FFFFFF">E</text><text x="90 100 110" y="15" fill="#000000">dit</text><text x="140" y="15" fill="#FFFFFF">S</text><text x="150 160 170 180 190" y="15" fill="#000000">earch</text><text x="220" y="15" fill="#FFFFFF">O</text><text x="230 240 250 260 270 280" y="15" fill="#000000">ptions</text><text x="740" y="15" fill="#FFFFFF">H</text><text x="750 760 770" y="15" fill="#000000">elp</text>
+<text x="0 10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340" y="35" fill="#AAAAAA">┌──────────────────────────────────</text><text x="360 370 380 390 400 410 420" y="35" fill="#0000AA">main.go</text><text x="440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670 680 690 700 710 720 730 740 750 760 770 780 790" y="35" fill="#AAAAAA">───────────────────────────────────┐</text>
+<text x="0" y="55" fill="#AAAAAA">│</text><text x="10 20 40 50 60 70 80 90 100 120 130 140 150 160 180 190 200 210 220 230 250 260 270 290 300 310 320 330 340" y="55" fill="#55FFFF">//Commandhellogreetstheworld.</text><text x="790" y="55" fill="#000000">▲</text>
+<text x="0" y="75" fill="#AAAAAA">│</text><text x="10 20 30 40 50 60 70" y="75" fill="#FFFF55">package</text><text x="90 100 110 120" y="75" fill="#AAAAAA">main</text><text x="790" y="75" fill="#000000">░</text>
+<text x="0" y="95" fill="#AAAAAA">│</text><text x="790" y="95" fill="#000000">░</text>
+<text x="0" y="115" fill="#AAAAAA">│</text><text x="10 20 30 40 50 60" y="115" fill="#FFFF55">import</text><text x="80 90 100 110 120" y="115" fill="#55FF55">&#34;fmt&#34;</text><text x="790" y="115" fill="#000000">░</text>
+<text x="0" y="135" fill="#AAAAAA">│</text><text x="790" y="135" fill="#000000">░</text>
+<text x="0" y="155" fill="#AAAAAA">│</text><text x="10 20 40 50 60 70 80 90 100 110 130 140 160 170 180 190" y="155" fill="#55FFFF">/*Greetingisused</text><text x="790" y="155" fill="#000000">░</text>
+<text x="0" y="175" fill="#AAAAAA">│</text><text x="40 50 60 70 90 100 110 120 130 140 160 170 190 200 210 220 230 240 260 270" y="175" fill="#55FFFF">whennobodyisnamed.*/</text><text x="790" y="175" fill="#000000">░</text>
+<text x="0" y="195" fill="#AAAAAA">│</text><text x="10 20 30 40 50" y="195" fill="#FFFF55">const</text><text x="70 80 90 100 110 120 130 140 160" y="195" fill="#AAAAAA">Greeting=</text><text x="180 190 200 210 220 230 240" y="195" fill="#55FF55">`Hello`</text><text x="790" y="195" fill="#000000">░</text>
+<text x="0" y="215" fill="#AAAAAA">│</text><text x="790" y="215" fill="#000000">░</text>
+<text x="0" y="235" fill="#AAAAAA">│</text><text x="10 20 30 40" y="235" fill="#FFFF55">func</text><text x="60 70 80 90 100 110 130" y="235" fill="#AAAAAA">main(){</text><text x="790" y="235" fill="#000000">█</text>
+<text x="0" y="255" fill="#AAAAAA">│</text><text x="50 60 70" y="255" fill="#FFFF55">for</text><text x="90 110 120" y="255" fill="#AAAAAA">i:=</text><text x="140" y="255" fill="#FF55FF">0</text><text x="150 170 190" y="255" fill="#AAAAAA">;i&lt;</text><text x="210" y="255" fill="#FF55FF">3</text><text x="220 240 250 260 280" y="255" fill="#AAAAAA">;i++{</text><text x="790" y="255" fill="#000000">░</text>
+<text x="0 90 100 110 120 130 140 150 160 170 180 190" y="275" fill="#AAAAAA">│fmt.Printf(</text><text x="200 210 220 240 250 260 270 280 290" y="275" fill="#55FF55">&#34;%s#%d\n&#34;</text><text x="300 320 330 340 350 360 370 380 390 400 420 430" y="275" fill="#AAAAAA">,Greeting,i+</text><text x="440" y="275" fill="#FF55FF">1</text><text x="450" y="275" fill="#AAAAAA">)</text><text x="790" y="275" fill="#000000">░</text>
+<text x="0 50" y="295" fill="#AAAAAA">│}</text><text x="790" y="295" fill="#000000">░</text>
+<text x="0" y="315" fill="#AAAAAA">│</text><text x="50 60" y="315" fill="#FFFF55">if</text><text x="80 90 100 120 130 150 160 170 180 190 200 220 230 240 260 270" y="315" fill="#AAAAAA">err:=run();err!=</text><text x="290 300 310" y="315" fill="#FFFFFF">nil</text><text x="330" y="315" fill="#AAAAAA">{</text><text x="790" y="315" fill="#000000">░</text>
+<text x="0" y="335" fill="#AAAAAA">│</text><text x="90 100 110 120 130" y="335" fill="#FFFFFF">panic</text><text x="140 150 160 170 180" y="335" fill="#AAAAAA">(err)</text><text x="790" y="335" fill="#000000">░</text>
+<text x="0 50" y="355" fill="#AAAAAA">│}</text><text x="790" y="355" fill="#000000">░</text>
+<text x="0 10" y="375" fill="#AAAAAA">│}</text><text x="790" y="375" fill="#000000">░</text>
+<text x="0" y="395" fill="#AAAAAA">│</text><text x="790" y="395" fill="#000000">▼</text>
+<text x="0" y="415" fill="#AAAAAA">└</text><text x="10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340 350 360 370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670 680 690 700 710 720 730 740 750 760 770 780" y="415" fill="#000000">◄░░░░░░░░░░░░░░░░░░░░░█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░►</text><text x="790" y="415" fill="#AAAAAA">┘</text>
+<text x="10 20 30 40 50 60 70 80 90 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 290 300 310 320 330 340 350 360 370 380 390 420 430 440 450 460 470 480 490 500 510 520 590 640 650 660 670 680 690 700 730 740 750 760 770 780" y="435" fill="#000000">&lt;F1=Help&gt;Ctrl+Space=MenuCtrl+S=SaveCtrl+Q=Quit│Line:10Col:14</text>
+<rect x="140" y="236" width="10" height="3" fill="#FFFFFF"/>
+</g>
+</svg>

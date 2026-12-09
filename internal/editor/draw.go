@@ -119,24 +119,17 @@ func (e *Editor) drawFrame(w, h int) {
 	e.puts((w-tw)/2, 1, w-1, title, e.cfg.Style("title"))
 }
 
-func (e *Editor) envStyle(k syntax.Kind) tcell.Style {
-	switch k {
-	case syntax.Export:
-		return e.cfg.Style("env.export")
-	case syntax.Key:
-		return e.cfg.Style("env.key")
-	case syntax.Value:
-		return e.cfg.Style("env.value")
-	case syntax.String:
-		return e.cfg.Style("env.string")
-	case syntax.Var:
-		return e.cfg.Style("env.var")
-	case syntax.Comment:
-		return e.cfg.Style("env.comment")
-	case syntax.Error:
-		return e.cfg.Style("env.error")
+// kindStyle maps a highlight kind to its colour, e.g. "syntax.keyword".
+func (e *Editor) kindStyle(prefix string, k syntax.Kind) tcell.Style {
+	if k == syntax.Plain {
+		return e.cfg.Style("text")
 	}
-	return e.cfg.Style("text")
+	return e.cfg.Style(prefix + k.Name())
+}
+
+// highlighter picks one from the file name or a shebang on line 1.
+func (e *Editor) highlighter() syntax.Highlighter {
+	return syntax.For(e.path, string(e.buf.Line(0)))
 }
 
 func (e *Editor) drawText(w, h int) {
@@ -146,6 +139,14 @@ func (e *Editor) drawText(w, h int) {
 		return hasSel && !p.Less(selA) && p.Less(selB)
 	}
 	right := w - 1
+	hl := e.highlighter()
+	state := 0
+	if hl != nil {
+		// carry multi-line state (block comments, raw strings) down to the first visible line
+		for i := 0; i < e.top && i < e.buf.LineCount(); i++ {
+			_, state = hl.Line(e.buf.Line(i), state)
+		}
+	}
 	for row := 0; row < h-4; row++ {
 		li := e.top + row
 		y := 2 + row
@@ -154,8 +155,8 @@ func (e *Editor) drawText(w, h int) {
 		}
 		line := e.buf.Line(li)
 		var kinds []syntax.Kind
-		if e.envSyntax {
-			kinds = syntax.Env(line)
+		if hl != nil {
+			kinds, state = hl.Line(line, state)
 		}
 		cs := clusters(line, e.cfg.TabWidth)
 		for _, c := range cs {
@@ -168,7 +169,7 @@ func (e *Editor) drawText(w, h int) {
 			}
 			st := textSt
 			if kinds != nil {
-				st = e.envStyle(kinds[c.start])
+				st = e.kindStyle(hl.Prefix(), kinds[c.start])
 			}
 			if inSel(buffer.Pos{Line: li, Col: c.start}) {
 				st = selSt

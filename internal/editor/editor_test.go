@@ -311,3 +311,34 @@ func TestCtrlXUntitledCancelStaysOpen(t *testing.T) {
 		t.Fatal("cancelling Save As must not exit or lose text")
 	}
 }
+
+func TestGoHighlightingCarriesBlockCommentAcrossScroll(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "main.go")
+	lines := []string{"package main", "/* a long"}
+	for i := 0; i < 40; i++ {
+		lines = append(lines, "comment line")
+	}
+	lines = append(lines, "*/", "func main() {}")
+	os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644)
+	e, s := newTestEditor(t, path)
+	e.cur.Line = 30 // scroll so the comment's opening line is off screen
+	e.scrollToCursor()
+	e.render()
+	s.Show()
+	y := 2 + (20 - e.top) // line 20 is inside the comment
+	fg, _, _ := cellStyle(s, 1, y).Decompose()
+	if fg != tcell.NewHexColor(0x55FFFF) {
+		t.Fatalf("line inside block comment should be comment-coloured, got %v", fg)
+	}
+}
+
+func TestShebangEnablesShellHighlighting(t *testing.T) {
+	e, s := newTestEditor(t, "")
+	typeText(e, "#!/bin/bash\nif true; then echo hi; fi")
+	e.render()
+	s.Show()
+	fg, _, _ := cellStyle(s, 1, 3).Decompose() // "if"
+	if fg != tcell.NewHexColor(0xFFFF55) {
+		t.Fatalf("'if' should be a keyword colour, got %v", fg)
+	}
+}

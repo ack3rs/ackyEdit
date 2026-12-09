@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	"github.com/gdamore/tcell/v2"
+
+	"ackyedit/internal/buffer"
 )
 
 // TestScreenshots regenerates the SVG screenshots used in the README:
@@ -55,8 +57,58 @@ func TestScreenshots(t *testing.T) {
 			e.drawButtons(x+bw/2, y+4, []string{"Yes", "No", "Cancel"}, 0)
 		}},
 	}
+	goSample := filepath.Join(t.TempDir(), "main.go")
+	os.WriteFile(goSample, []byte(strings.Join([]string{
+		"// Command hello greets the world.",
+		"package main",
+		"",
+		`import "fmt"`,
+		"",
+		"/* Greeting is used",
+		"   when nobody is named. */",
+		"const Greeting = `Hello`",
+		"",
+		"func main() {",
+		"	for i := 0; i < 3; i++ {",
+		`		fmt.Printf("%s #%d\n", Greeting, i+1)`,
+		"	}",
+		"	if err := run(); err != nil {",
+		"		panic(err)",
+		"	}",
+		"}",
+	}, "\n")), 0o644)
+	shSample := filepath.Join(t.TempDir(), "deploy.sh")
+	os.WriteFile(shSample, []byte(strings.Join([]string{
+		"#!/usr/bin/env bash",
+		"set -euo pipefail",
+		"",
+		"TARGET=${1:-staging}   # default environment",
+		`echo "Deploying to $TARGET as $(whoami)"`,
+		"",
+		"for f in dist/*.tar.gz; do",
+		`  if [ -s "$f" ]; then`,
+		`    scp "$f" 'deploy@host:/srv/app/'`,
+		"  else",
+		`    echo "skipping empty $f" >&2`,
+		"    exit 1",
+		"  fi",
+		"done",
+	}, "\n")), 0o644)
+	files := map[string]string{"editor.svg": sample, "menu.svg": sample, "dialog.svg": sample, "go.svg": goSample, "shell.svg": shSample}
+	shots = append(shots,
+		struct {
+			name  string
+			setup func(e *Editor)
+			after func(e *Editor)
+		}{"go.svg", func(e *Editor) { e.cur = buffer.Pos{Line: 9, Col: 13} }, nil},
+		struct {
+			name  string
+			setup func(e *Editor)
+			after func(e *Editor)
+		}{"shell.svg", func(e *Editor) { e.cur = buffer.Pos{Line: 4, Col: 0} }, nil},
+	)
 	for _, sh := range shots {
-		e, s := newTestEditor(t, sample)
+		e, s := newTestEditor(t, files[sh.name])
 		s.SetSize(80, 22)
 		sh.setup(e)
 		e.render()

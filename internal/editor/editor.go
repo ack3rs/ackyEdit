@@ -12,7 +12,6 @@ import (
 	"ackyedit/internal/buffer"
 	"ackyedit/internal/clipboard"
 	"ackyedit/internal/config"
-	"ackyedit/internal/syntax"
 )
 
 // Editor is the whole application state.
@@ -29,7 +28,6 @@ type Editor struct {
 	top      int         // first visible line
 	left     int         // first visible screen column
 
-	envSyntax bool
 	status    string
 	statusErr bool
 	lastFind  string
@@ -62,7 +60,6 @@ func (e *Editor) load(path string) error {
 	}
 	e.buf, e.path = b, path
 	e.cur, e.anchor, e.top, e.left, e.wantVCol = buffer.Pos{}, nil, 0, 0, 0
-	e.envSyntax = path != "" && syntax.IsEnvFile(path)
 	return nil
 }
 
@@ -524,7 +521,6 @@ func (e *Editor) saveAs() bool {
 		return false
 	}
 	e.path = expandHome(strings.TrimSpace(name))
-	e.envSyntax = syntax.IsEnvFile(e.path)
 	return e.save()
 }
 

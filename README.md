@@ -27,8 +27,8 @@ select with Shift, copy, paste, save. No modes, no plugins, no surprises.
 - **Modeless editing** with familiar keys, undo/redo, find, and replace.
 - **Clipboard that just works** — copy goes to the system clipboard through the terminal *and*
   the OS at the same time; paste is verbatim (no staircase indentation). [How it works](#clipboard)
-- **`.env` syntax highlighting** — keys, values, quoted strings, `${VAR}` references, comments,
-  `export`, and malformed lines in red.
+- **Syntax highlighting** for **Go**, **shell scripts** (sh/bash/zsh) and **`.env`** files, in
+  DOS-palette colours. [Details](#syntax-highlighting)
 - **Unicode-aware** — accents, CJK and emoji (including skin tones and ZWJ sequences) move and
   delete as single characters.
 - **Keeps your file as it was** — CRLF/LF line endings and file permissions are preserved.
@@ -96,9 +96,25 @@ Copy and paste were the one thing ackyEdit had to get right, so it covers every 
 `pbcopy`/`pbpaste` are run with a UTF-8 locale; without it they garble anything that isn't ASCII.
 On Linux, `wl-copy`/`wl-paste`, `xclip` or `xsel` are used when available.
 
-## `.env` highlighting
+## Syntax highlighting
 
-Applies to `.env`, `.env.*` (e.g. `.env.local`), `*.env`, and ackyEdit's own `.ackyedit`.
+| Language | Files |
+|---|---|
+| Go | `*.go` |
+| Shell | `*.sh`, `*.bash`, `*.zsh`, `*.ksh`, `.bashrc`, `.zshrc`, `.profile` and friends, or any file starting with a `#!` line for `sh`, `bash`, `zsh`, `ksh` or `dash` (including `#!/usr/bin/env bash`) |
+| `.env` | `.env`, `.env.*` (e.g. `.env.local`), `*.env`, and ackyEdit's own `.ackyedit` |
+
+Go and shell share one colour scheme: keywords yellow, builtins and types white, strings green,
+numbers and `$variables` magenta, comments cyan. Multi-line Go block comments and raw strings, and
+multi-line shell strings, are tracked correctly even when their first line is scrolled off screen.
+A new, untitled file picks up shell highlighting as soon as you type a `#!/bin/bash` line.
+
+<p align="center">
+  <img src="docs/images/go.svg" alt="Go highlighting" width="410">
+  <img src="docs/images/shell.svg" alt="Shell highlighting" width="410">
+</p>
+
+### `.env` files
 
 ```sh
 # comment                              → cyan
@@ -158,13 +174,19 @@ DOS names: `black`, `blue`, `green`, `cyan`, `red`, `magenta`, `brown`, `lightgr
 | `color.dialog.button` / `color.dialog.button.selected` | black on grey / white on black | |
 | `color.shadow` | `#555555 on #000000` | Drop shadows |
 | `color.env.key`, `.value`, `.string`, `.var`, `.comment`, `.error`, `.export` | yellow, white, green, magenta, cyan, red, grey | `.env` highlighting (background follows `color.text`) |
+| `color.syntax.keyword`, `.type`, `.string`, `.number`, `.comment`, `.var`, `.key` | yellow, white, green, magenta, cyan, magenta, white | Go and shell highlighting (`.key` = shell `NAME=` assignments) |
 
 ## Terminal notes
 
 - **Ghostty (macOS):** to use Alt+letter for menus, add `macos-option-as-alt = true` to your Ghostty
   config. Ctrl+Space and F10 work without it.
-- **Multiplexers (tmux, Herdr, …):** if Ctrl+Space doesn't open the menus, the multiplexer is
-  probably using it — change `menu.key`. Copy keeps working locally even if OSC 52 is blocked.
+- **Ctrl+Space on macOS:** macOS uses Ctrl+Space for *Select the previous input source* and
+  swallows it before the terminal sees it when that shortcut is on. Turn it off in
+  **System Settings → Keyboard → Keyboard Shortcuts… → Input Sources**, or pick another key with
+  `menu.key`. To check what reaches the terminal, run `cat -v` and press Ctrl+Space: you should see `^@`.
+- **Multiplexers (tmux, Herdr, …):** if Ctrl+Space works in a plain terminal but not inside the
+  multiplexer, the multiplexer is using it — change `menu.key`. Copy keeps working locally even if
+  OSC 52 is blocked.
 - **Shift+Del** on a Mac laptop keyboard is Fn+Shift+Backspace.
 
 ## Project layout
@@ -175,7 +197,7 @@ internal/buffer             text storage, undo/redo, search, load/save
 internal/editor             UI: drawing, keys, menus, dialogs, grapheme-aware cursor
 internal/clipboard          OSC 52 + pbcopy/pbpaste bridge
 internal/config             ~/.ackyedit parsing, colours, key specs
-internal/syntax             .env highlighter
+internal/syntax             highlighters: .env, Go, shell
 docs/superpowers/specs      design notes
 docs/images                 logo and screenshots
 ```
@@ -193,6 +215,10 @@ make screenshots   # regenerate docs/images/*.svg from the real renderer
 
 The screenshots are produced by the editor's own drawing code, so they can't drift from what
 the program actually looks like.
+
+## License
+
+[MIT](LICENSE)
 
 ## Acknowledgements
 

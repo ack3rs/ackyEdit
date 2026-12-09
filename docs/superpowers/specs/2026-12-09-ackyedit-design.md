@@ -16,11 +16,13 @@ The one thing it must get right: copy and paste with the terminal/system clipboa
     editor's own last copy. Cmd+V works via bracketed paste (inserted verbatim, no auto-indent).
 - `.env` syntax highlighting (KEY, value, quoted strings, `${VAR}`/`$VAR`, comments,
   `export`, malformed lines in red). Applies to `.env`, `.env.*`, `*.env`, `.ackyedit`.
+- Go and shell highlighting (added later): line-based lexers with carried state for
+  block comments / raw strings / multi-line quotes; shell detected by name or shebang.
 - `~/.ackyedit` config in KEY=VALUE format: colours (hex or DOS names, `fg on bg`),
   `tab.width`, `auto.indent`, `truecolor`. Bad lines produce a status-bar warning, never a crash.
 
 ## Non-goals
-Mouse, large files, multiple open files, word wrap, other languages' highlighting,
+Mouse, large files, multiple open files, word wrap, highlighting beyond Go/shell/.env,
 per-project config (possible later).
 
 ## Approach

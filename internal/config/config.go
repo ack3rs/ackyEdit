@@ -48,6 +48,13 @@ var defaultColors = []struct{ name, spec string }{
 	{"env.var", "#FF55FF"},
 	{"env.comment", "#55FFFF"},
 	{"env.error", "#FF5555"},
+	{"syntax.keyword", "#FFFF55"},
+	{"syntax.type", "#FFFFFF"},
+	{"syntax.string", "#55FF55"},
+	{"syntax.number", "#FF55FF"},
+	{"syntax.comment", "#55FFFF"},
+	{"syntax.var", "#FF55FF"},
+	{"syntax.key", "#FFFFFF"},
 }
 
 // Config holds editor settings.
@@ -128,12 +135,17 @@ func (c *Config) setColor(name, spec string) error {
 			return err
 		}
 		base = base.Background(bg)
-	} else if strings.HasPrefix(name, "env.") {
+	} else if followsTextBG(name) {
 		_, bg, _ := c.Styles["text"].Decompose()
 		base = base.Background(bg)
 	}
 	c.Styles[name] = base
 	return nil
+}
+
+// followsTextBG: highlight colours are foreground-only on the text background.
+func followsTextBG(name string) bool {
+	return strings.HasPrefix(name, "env.") || strings.HasPrefix(name, "syntax.")
 }
 
 func parseBool(s string) (bool, error) {
@@ -217,7 +229,7 @@ func (c *Config) apply(key, val string) error {
 			}
 			_, bg, _ := c.Styles["text"].Decompose()
 			for n, s := range c.Styles {
-				if strings.HasPrefix(n, "env.") {
+				if followsTextBG(n) {
 					c.Styles[n] = s.Background(bg)
 				}
 			}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="498" viewBox="0 0 828 498">
+<rect width="828" height="498" rx="10" fill="#1d1f21"/>
+<circle cx="20" cy="15" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="15" r="6" fill="#febc2e"/>
+<circle cx="60" cy="15" r="6" fill="#28c840"/>
+<g transform="translate(14 37)" font-family="'DejaVu Sans Mono','Menlo','Consolas',monospace" font-size="16">
+<rect x="0" y="0" width="801" height="21" fill="#AAAAAA"/>
+<rect x="0" y="20" width="341" height="21" fill="#0000AA"/><rect x="340" y="20" width="111" height="21" fill="#AAAAAA"/><rect x="450" y="20" width="351" height="21" fill="#0000AA"/>
+<rect x="0" y="40" width="791" height="21" fill="#0000AA"/><rect x="790" y="40" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="60" width="791" height="21" fill="#0000AA"/><rect x="790" y="60" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="80" width="791" height="21" fill="#0000AA"/><rect x="790" y="80" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="100" width="791" height="21" fill="#0000AA"/><rect x="790" y="100" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="120" width="791" height="21" fill="#0000AA"/><rect x="790" y="120" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="140" width="791" height="21" fill="#0000AA"/><rect x="790" y="140" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="160" width="791" height="21" fill="#0000AA"/><rect x="790" y="160" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="180" width="791" height="21" fill="#0000AA"/><rect x="790" y="180" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="200" width="791" height="21" fill="#0000AA"/><rect x="790" y="200" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="220" width="791" height="21" fill="#0000AA"/><rect x="790" y="220" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="240" width="791" height="21" fill="#0000AA"/><rect x="790" y="240" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="260" width="791" height="21" fill="#0000AA"/><rect x="790" y="260" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="280" width="791" height="21" fill="#0000AA"/><rect x="790" y="280" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="300" width="791" height="21" fill="#0000AA"/><rect x="790" y="300" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="320" width="791" height="21" fill="#0000AA"/><rect x="790" y="320" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="340" width="791" height="21" fill="#0000AA"/><rect x="790" y="340" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="360" width="791" height="21" fill="#0000AA"/><rect x="790" y="360" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="380" width="791" height="21" fill="#0000AA"/><rect x="790" y="380" width="11" height="21" fill="#AAAAAA"/>
+<rect x="0" y="400" width="11" height="21" fill="#0000AA"/><rect x="10" y="400" width="781" height="21" fill="#AAAAAA"/><rect x="790" y="400" width="11" height="21" fill="#0000AA"/>
+<rect x="0" y="420" width="801" height="21" fill="#00AAAA"/>
+<text x="20" y="15" fill="#FFFFFF">F</text><text x="30 40 50" y="15" fill="#000000">ile</text><text x="80" y="15" fill="#FFFFFF">E</text><text x="90 100 110" y="15" fill="#000000">dit</text><text x="140" y="15" fill="#FFFFFF">S</text><text x="150 160 170 180 190" y="15" fill="#000000">earch</text><text x="220" y="15" fill="#FFFFFF">O</text><text x="230 240 250 260 270 280" y="15" fill="#000000">ptions</text><text x="740" y="15" fill="#FFFFFF">H</text><text x="750 760 770" y="15" fill="#000000">elp</text>
+<text x="0 10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330" y="35" fill="#AAAAAA">┌─────────────────────────────────</text><text x="350 360 370 380 390 400 410 420 430" y="35" fill="#0000AA">deploy.sh</text><text x="450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670 680 690 700 710 720 730 740 750 760 770 780 790" y="35" fill="#AAAAAA">──────────────────────────────────┐</text>
+<text x="0" y="55" fill="#AAAAAA">│</text><text x="10 20 30 40 50 60 70 80 90 100 110 120 130 140 160 170 180 190" y="55" fill="#55FFFF">#!/usr/bin/envbash</text><text x="790" y="55" fill="#000000">▲</text>
+<text x="0" y="75" fill="#AAAAAA">│</text><text x="10 20 30" y="75" fill="#FFFFFF">set</text><text x="50 60 70 80 100 110 120 130 140 150 160 170" y="75" fill="#AAAAAA">-euopipefail</text><text x="790" y="75" fill="#000000">░</text>
+<text x="0" y="95" fill="#AAAAAA">│</text><text x="790" y="95" fill="#000000">░</text>
+<text x="0" y="115" fill="#AAAAAA">│</text><text x="10 20 30 40 50 60" y="115" fill="#FFFFFF">TARGET</text><text x="70" y="115" fill="#AAAAAA">=</text><text x="80 90 100 110 120 130 140 150 160 170 180 190 200" y="115" fill="#FF55FF">${1:-staging}</text><text x="240 260 270 280 290 300 310 320 340 350 360 370 380 390 400 410 420 430 440" y="115" fill="#55FFFF">#defaultenvironment</text><text x="790" y="115" fill="#000000">░</text>
+<text x="0" y="135" fill="#AAAAAA">│</text><text x="10 20 30 40" y="135" fill="#FFFFFF">echo</text><text x="60 70 80 90 100 110 120 130 140 150 170 180" y="135" fill="#55FF55">&#34;Deployingto</text><text x="200 210 220 230 240 250 260" y="135" fill="#FF55FF">$TARGET</text><text x="280 290" y="135" fill="#55FF55">as</text><text x="310 320" y="135" fill="#FF55FF">$(</text><text x="330 340 350 360 370 380 390 400" y="135" fill="#55FF55">whoami)&#34;</text><text x="790" y="135" fill="#000000">░</text>
+<text x="0" y="155" fill="#AAAAAA">│</text><text x="790" y="155" fill="#000000">█</text>
+<text x="0" y="175" fill="#AAAAAA">│</text><text x="10 20 30" y="175" fill="#FFFF55">for</text><text x="50" y="175" fill="#AAAAAA">f</text><text x="70 80" y="175" fill="#FFFF55">in</text><text x="100 110 120 130 140 150 160 170 180 190 200 210 220 230" y="175" fill="#AAAAAA">dist/*.tar.gz;</text><text x="250 260" y="175" fill="#FFFF55">do</text><text x="790" y="175" fill="#000000">░</text>
+<text x="0" y="195" fill="#AAAAAA">│</text><text x="30 40" y="195" fill="#FFFF55">if</text><text x="60 80 90" y="195" fill="#AAAAAA">[-s</text><text x="110" y="195" fill="#55FF55">&#34;</text><text x="120 130" y="195" fill="#FF55FF">$f</text><text x="140" y="195" fill="#55FF55">&#34;</text><text x="160 170" y="195" fill="#AAAAAA">];</text><text x="190 200 210 220" y="195" fill="#FFFF55">then</text><text x="790" y="195" fill="#000000">░</text>
+<text x="0 50 60 70" y="215" fill="#AAAAAA">│scp</text><text x="90" y="215" fill="#55FF55">&#34;</text><text x="100 110" y="215" fill="#FF55FF">$f</text><text x="120" y="215" fill="#55FF55">&#34;</text><text x="140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340 350 360" y="215" fill="#55FF55">&#39;deploy@host:/srv/app/&#39;</text><text x="790" y="215" fill="#000000">░</text>
+<text x="0" y="235" fill="#AAAAAA">│</text><text x="30 40 50 60" y="235" fill="#FFFF55">else</text><text x="790" y="235" fill="#000000">░</text>
+<text x="0" y="255" fill="#AAAAAA">│</text><text x="50 60 70 80" y="255" fill="#FFFFFF">echo</text><text x="100 110 120 130 140 150 160 170 180 200 210 220 230 240" y="255" fill="#55FF55">&#34;skippingempty</text><text x="260 270" y="255" fill="#FF55FF">$f</text><text x="280" y="255" fill="#55FF55">&#34;</text><text x="300 310" y="255" fill="#AAAAAA">&gt;&amp;</text><text x="320" y="255" fill="#FF55FF">2</text><text x="790" y="255" fill="#000000">░</text>
+<text x="0" y="275" fill="#AAAAAA">│</text><text x="50 60 70 80" y="275" fill="#FFFFFF">exit</text><text x="100" y="275" fill="#FF55FF">1</text><text x="790" y="275" fill="#000000">░</text>
+<text x="0" y="295" fill="#AAAAAA">│</text><text x="30 40" y="295" fill="#FFFF55">fi</text><text x="790" y="295" fill="#000000">░</text>
+<text x="0" y="315" fill="#AAAAAA">│</text><text x="10 20 30 40" y="315" fill="#FFFF55">done</text><text x="790" y="315" fill="#000000">░</text>
+<text x="0" y="335" fill="#AAAAAA">│</text><text x="790" y="335" fill="#000000">░</text>
+<text x="0" y="355" fill="#AAAAAA">│</text><text x="790" y="355" fill="#000000">░</text>
+<text x="0" y="375" fill="#AAAAAA">│</text><text x="790" y="375" fill="#000000">░</text>
+<text x="0" y="395" fill="#AAAAAA">│</text><text x="790" y="395" fill="#000000">▼</text>
+<text x="0" y="415" fill="#AAAAAA">└</text><text x="10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340 350 360 370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600 610 620 630 640 650 660 670 680 690 700 710 720 730 740 750 760 770 780" y="415" fill="#000000">◄█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░►</text><text x="790" y="415" fill="#AAAAAA">┘</text>
+<text x="10 20 30 40 50 60 70 80 90 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 290 300 310 320 330 340 350 360 370 380 390 420 430 440 450 460 470 480 490 500 510 520 590 660 670 680 690 700 710 740 750 760 770 780" y="435" fill="#000000">&lt;F1=Help&gt;Ctrl+Space=MenuCtrl+S=SaveCtrl+Q=Quit│Line:5Col:1</text>
+<rect x="10" y="136" width="10" height="3" fill="#FFFFFF"/>
+</g>
+</svg>

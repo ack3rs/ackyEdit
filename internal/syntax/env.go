@@ -1,31 +1,13 @@
-// Package syntax provides the .env (KEY=VALUE) highlighter.
 package syntax
 
-import (
-	"path/filepath"
-	"strings"
-)
+// .env (KEY=VALUE) highlighting.
 
-// Kind classifies one rune of a line.
-type Kind uint8
+import "strings"
 
-const (
-	Plain Kind = iota
-	Export
-	Key
-	Value
-	String
-	Var
-	Comment
-	Error
-)
+type envHL struct{}
 
-// IsEnvFile reports whether a path should get .env highlighting.
-func IsEnvFile(path string) bool {
-	base := filepath.Base(path)
-	return base == ".env" || base == ".ackyedit" ||
-		strings.HasPrefix(base, ".env.") || strings.HasSuffix(base, ".env")
-}
+func (envHL) Line(line []rune, _ int) ([]Kind, int) { return Env(line), 0 }
+func (envHL) Prefix() string                        { return "env." }
 
 func isSpace(r rune) bool { return r == ' ' || r == '\t' }
 
