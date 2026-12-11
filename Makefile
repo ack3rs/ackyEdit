@@ -1,14 +1,17 @@
 # ackyEdit build
 #   make            build ./ackyedit for this machine
 #   make dist       macOS + Linux binaries (amd64 & arm64) and .tar.gz archives in dist/
+#   make commit "msg"  fmt, vulncheck, commit everything, pull, push
+#   make release    tag the next patch version and push (CI builds + publishes)
 
 BINARY    := ackyedit
 VERSION   ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS   := -s -w -X main.version=$(VERSION)
 PLATFORMS := darwin/arm64 darwin/amd64 linux/amd64 linux/arm64
 DIST      := dist
+NEXT_VERSION := $(shell git describe --tags --abbrev=0 | awk -F . '{OFS="."; $$NF+=1; print}')
 
-.PHONY: all build test vet install dist checksums screenshots clean help
+.PHONY: all build test vet install dist checksums screenshots fmt commit release clean help
 
 all: build
 
@@ -45,6 +48,23 @@ checksums:
 screenshots: ## regenerate README screenshots from the real renderer
 	SCREENSHOTS=$(CURDIR)/docs/images go test ./internal/editor -run Screenshots -count=1
 
+fmt: ## tidy modules and format code
+	@go mod tidy
+	@goimports -w .
+	@gofmt -w -s .
+
+commit: fmt ## commit everything and push: make commit "message"
+	@govulncheck ./...
+	@git add .
+	@git commit -a -m "$(filter-out $@,$(MAKECMDGOALS))"
+	@git pull
+	@git push
+
+release: fmt ## tag the next patch version and push it
+	@git tag -a $(NEXT_VERSION) -m "Release $(NEXT_VERSION)"
+	@git push --all
+	@git push --tags
+
 clean-dist:
 	rm -rf $(DIST)
 
@@ -53,3 +73,7 @@ clean: clean-dist ## remove build output
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
+
+# swallow extra goals so `make commit "message"` works
+%:
+	@:
