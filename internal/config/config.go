@@ -64,6 +64,7 @@ type Config struct {
 	AutoIndent bool
 	TrueColor  bool
 	MenuKeys   []KeySpec
+	Cursor     string // "block" or "underscore"
 }
 
 // DefaultMenuKeys opens the menus.
@@ -84,7 +85,7 @@ func Default() *Config {
 	if err != nil {
 		panic(err)
 	}
-	c := &Config{Styles: map[string]tcell.Style{}, TabWidth: 4, AutoIndent: true, TrueColor: true, MenuKeys: keys}
+	c := &Config{Styles: map[string]tcell.Style{}, TabWidth: 4, AutoIndent: true, TrueColor: true, MenuKeys: keys, Cursor: "block"}
 	for _, d := range defaultColors {
 		if err := c.setColor(d.name, d.spec); err != nil {
 			panic(err)
@@ -254,6 +255,15 @@ func (c *Config) apply(key, val string) error {
 			return err
 		}
 		c.MenuKeys = keys
+	case key == "cursor":
+		switch v := strings.ToLower(val); v {
+		case "block", "underscore":
+			c.Cursor = v
+		case "underline":
+			c.Cursor = "underscore"
+		default:
+			return fmt.Errorf("cursor must be block or underscore, got %q", val)
+		}
 	case key == "truecolor":
 		b, err := parseBool(val)
 		if err != nil {
@@ -295,6 +305,7 @@ func Template() string {
 	sb.WriteString("\n# key(s) that open the menus, comma separated: ctrl+space, f10, alt+m, ...\n")
 	sb.WriteString("menu.key    = " + DefaultMenuKeys + "\n")
 	sb.WriteString("\ntab.width   = 4\nauto.indent = true\n")
+	sb.WriteString("# cursor shape: block or underscore\ncursor      = block\n")
 	sb.WriteString("# force 24-bit colour so the terminal theme can't change the blues\ntruecolor   = true\n")
 	return sb.String()
 }

@@ -1,4 +1,4 @@
-// Package syntax provides line-based syntax highlighters (.env, Go, shell).
+// Package syntax provides line-based syntax highlighters (.env, Go, shell, YAML, Makefile).
 package syntax
 
 import (
@@ -47,6 +47,8 @@ func For(path, firstLine string) Highlighter {
 		return goHL{}
 	case strings.HasSuffix(base, ".yaml"), strings.HasSuffix(base, ".yml"):
 		return yamlHL{}
+	case isMakeName(base):
+		return makeHL{}
 	case isShellName(base), isShellShebang(firstLine):
 		return shellHL{}
 	}
@@ -58,6 +60,18 @@ func IsEnvFile(path string) bool {
 	base := filepath.Base(path)
 	return base == ".env" || base == ".ackyedit" ||
 		strings.HasPrefix(base, ".env.") || strings.HasSuffix(base, ".env")
+}
+
+func isMakeName(base string) bool {
+	switch base {
+	case "Makefile", "makefile", "GNUmakefile":
+		return true
+	}
+	switch filepath.Ext(base) {
+	case ".mk", ".mak":
+		return true
+	}
+	return false
 }
 
 func isShellName(base string) bool {

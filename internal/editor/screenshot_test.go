@@ -215,7 +215,8 @@ func toSVG(s tcell.SimulationScreen) string {
 		sb.WriteString("\n")
 	}
 	if cursorOn {
-		fmt.Fprintf(&sb, `<rect x="%d" y="%d" width="%d" height="3" fill="#FFFFFF"/>`+"\n", cx*cw, cy*ch+16, cw)
+		// block cursor (the default); translucent so the character under it shows
+		fmt.Fprintf(&sb, `<rect x="%d" y="%d" width="%d" height="%d" fill="#FFFFFF" fill-opacity="0.6"/>`+"\n", cx*cw, cy*ch, cw, ch)
 	}
 	sb.WriteString("</g>\n</svg>\n")
 	return sb.String()

@@ -22,12 +22,12 @@ select with Shift, copy, paste, save. No modes, no plugins, no surprises.
 ## Features
 
 - **The classic look** — exact CGA colours (`#0000AA` blue, `#AAAAAA` grey, cyan status line),
-  framed window, scrollbars, menus and dialogs with DOS-style drop shadows. Colours are sent as
+  framed window, scrollbar, menus and dialogs with DOS-style drop shadows. Colours are sent as
   24-bit values so your terminal theme can't change them.
 - **Modeless editing** with familiar keys, undo/redo, find, and replace.
 - **Clipboard that just works** — copy goes to the system clipboard through the terminal *and*
   the OS at the same time; paste is verbatim (no staircase indentation). [How it works](#clipboard)
-- **Syntax highlighting** for **Go**, **shell scripts** (sh/bash/zsh), **YAML** and **`.env`** files, in
+- **Syntax highlighting** for **Go**, **shell scripts** (sh/bash/zsh), **YAML**, **Makefiles** and **`.env`** files, in
   DOS-palette colours. [Details](#syntax-highlighting)
 - **Unicode-aware** — accents, CJK and emoji (including skin tones and ZWJ sequences) move and
   delete as single characters.
@@ -119,6 +119,7 @@ On Linux, `wl-copy`/`wl-paste`, `xclip` or `xsel` are used when available.
 |---|---|
 | Go | `*.go` |
 | YAML | `*.yaml`, `*.yml` |
+| Makefile | `Makefile`, `makefile`, `GNUmakefile`, `*.mk`, `*.mak` |
 | Shell | `*.sh`, `*.bash`, `*.zsh`, `*.ksh`, `.bashrc`, `.zshrc`, `.profile` and friends, or any file starting with a `#!` line for `sh`, `bash`, `zsh`, `ksh` or `dash` (including `#!/usr/bin/env bash`) |
 | `.env` | `.env`, `.env.*` (e.g. `.env.local`), `*.env`, and ackyEdit's own `.ackyedit` |
 
@@ -127,6 +128,10 @@ strings green, numbers, `$variables` and YAML anchors/aliases/tags magenta, comm
 `true`/`false`/`null`, `---` and block-scalar markers (`|`, `>`) are yellow. Multi-line constructs —
 Go block comments and raw strings, shell strings, YAML `|`/`>` blocks — are tracked correctly even
 when their first line is scrolled off screen.
+Makefiles use the same colours: directives (`ifeq`, `include`, `define`…), special targets like
+`.PHONY` and functions like `$(wildcard …)` yellow, targets and variable names white,
+`$(VARS)` and `$@`-style automatic variables magenta. Recipe lines are highlighted as shell, and
+`define … endef` blocks and `\` continuations are tracked across lines.
 A new, untitled file picks up shell highlighting as soon as you type a `#!/bin/bash` line.
 
 <p align="center">
@@ -166,6 +171,7 @@ menu.key        = ctrl+space, f10   # key(s) that open the menus
 tab.width       = 4
 auto.indent     = true
 truecolor       = true              # force 24-bit colour (see below)
+cursor          = block             # or underscore
 ```
 
 A bad line never stops the editor: it's skipped and reported in the status bar.
@@ -177,6 +183,7 @@ A bad line never stops the editor: it's skipped and reported in the status bar.
 | `menu.key` | `ctrl+space, f10` | Comma-separated keys that open the menus. Modifiers `ctrl`, `alt`, `shift` + `space`, `f1`–`f12`, `esc`, `tab`, `enter` or a single character (letters need `ctrl` or `alt`). |
 | `tab.width` | `4` | Tab stop width (1–16). Tab inserts spaces; existing tab characters display at this width. |
 | `auto.indent` | `true` | Enter copies the current line's indentation. |
+| `cursor` | `block` | Cursor shape: `block` or `underscore`. |
 | `truecolor` | `true` | Sets `COLORTERM=truecolor` if it's missing, so colours stay exact inside multiplexers. Set `false` if colours look wrong in an older terminal. |
 
 ### Colours
@@ -189,7 +196,7 @@ DOS names: `black`, `blue`, `green`, `cyan`, `red`, `magenta`, `brown`, `lightgr
 | `color.text` | `#AAAAAA on #0000AA` | Editing area |
 | `color.selection` | `#0000AA on #AAAAAA` | Selected text |
 | `color.frame` / `color.title` | grey on blue / blue on grey | Window frame and filename |
-| `color.scrollbar` | `#000000 on #AAAAAA` | Scrollbars |
+| `color.scrollbar` | `#000000 on #AAAAAA` | Vertical scrollbar |
 | `color.menu` / `color.menu.hotkey` | black / white on grey | Menu bar and highlighted letters |
 | `color.menu.selected` / `color.menu.disabled` | grey on black / dark grey | |
 | `color.status` / `color.status.error` | black on cyan / white on red | Status line and warnings |
@@ -220,7 +227,7 @@ internal/buffer             text storage, undo/redo, search, load/save
 internal/editor             UI: drawing, keys, menus, dialogs, grapheme-aware cursor
 internal/clipboard          OSC 52 + pbcopy/pbpaste bridge
 internal/config             ~/.ackyedit parsing, colours, key specs
-internal/syntax             highlighters: .env, Go, shell, YAML
+internal/syntax             highlighters: .env, Go, shell, YAML, Makefile
 docs/superpowers/specs      design notes
 docs/images                 logo and screenshots
 .github/workflows           CI: test, cross-compile, release + Homebrew tap on tags

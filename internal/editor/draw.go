@@ -14,7 +14,7 @@ import (
 //   row 0        menu bar
 //   row 1        top frame with title
 //   rows 2..h-3  text (col 0 = frame, col w-1 = vertical scrollbar)
-//   row h-2      bottom frame with horizontal scrollbar
+//   row h-2      bottom frame
 //   row h-1      status line
 
 const (
@@ -88,11 +88,15 @@ func (e *Editor) render() {
 	e.drawMenuBar(-1)
 	e.drawFrame(w, h)
 	e.drawText(w, h)
-	e.drawScrollbars(w, h)
+	e.drawScrollbar(w, h)
 	e.drawStatus(w, h)
 
 	vcol := e.cursorVCol()
-	e.s.SetCursorStyle(tcell.CursorStyleBlinkingUnderline)
+	cs := tcell.CursorStyleBlinkingBlock
+	if e.cfg.Cursor == "underscore" {
+		cs = tcell.CursorStyleBlinkingUnderline
+	}
+	e.s.SetCursorStyle(cs)
 	e.s.ShowCursor(1+vcol-e.left, 2+e.cur.Line-e.top)
 }
 
@@ -105,6 +109,7 @@ func (e *Editor) drawFrame(w, h int) {
 		e.s.SetContent(0, y, '│', nil, st)
 	}
 	e.s.SetContent(0, h-2, '└', nil, st)
+	e.fill(1, h-2, w-2, 1, '─', st)
 	e.s.SetContent(w-1, h-2, '┘', nil, st)
 
 	title := " " + e.displayName() + " "
@@ -195,7 +200,7 @@ func (e *Editor) drawText(w, h int) {
 	}
 }
 
-func (e *Editor) drawScrollbars(w, h int) {
+func (e *Editor) drawScrollbar(w, h int) {
 	st := e.cfg.Style("scrollbar")
 	// vertical: rows 2..h-3 at column w-1
 	top, bottom := 2, h-3
@@ -213,22 +218,6 @@ func (e *Editor) drawScrollbars(w, h int) {
 		e.s.SetContent(w-1, top+1+pos, '█', nil, st)
 	}
 
-	// horizontal: columns 1..w-2 on row h-2
-	left, right := 1, w-2
-	e.s.SetContent(left, h-2, '◄', nil, st)
-	e.s.SetContent(right, h-2, '►', nil, st)
-	htrack := right - left - 1
-	for x := left + 1; x < right; x++ {
-		e.s.SetContent(x, h-2, '░', nil, st)
-	}
-	if htrack > 0 {
-		widest := 1
-		for i := 0; i < e.buf.LineCount(); i++ {
-			widest = max(widest, lineWidth(e.cs(i)))
-		}
-		pos := min(htrack-1, e.cursorVCol()*(htrack-1)/widest)
-		e.s.SetContent(left+1+pos, h-2, '█', nil, st)
-	}
 }
 
 func (e *Editor) drawStatus(w, h int) {

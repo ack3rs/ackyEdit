@@ -60,3 +60,18 @@ func TestTemplateRoundTrips(t *testing.T) {
 		t.Fatalf("template warnings: %v", warns)
 	}
 }
+
+func TestCursorSetting(t *testing.T) {
+	if c := Default(); c.Cursor != "block" {
+		t.Fatalf("default cursor %q", c.Cursor)
+	}
+	for in, want := range map[string]string{"block": "block", "Underscore": "underscore", "underline": "underscore"} {
+		c, warns := Parse("cursor = " + in)
+		if len(warns) != 0 || c.Cursor != want {
+			t.Fatalf("%s: got %q, warnings %v", in, c.Cursor, warns)
+		}
+	}
+	if c, warns := Parse("cursor = bar"); len(warns) != 1 || c.Cursor != "block" {
+		t.Fatalf("bad value: got %q, warnings %v", c.Cursor, warns)
+	}
+}

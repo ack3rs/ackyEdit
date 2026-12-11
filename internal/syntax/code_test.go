@@ -71,6 +71,9 @@ func TestFor(t *testing.T) {
 		{"", "#!/bin/sh", shellHL{}},
 		{"config.yaml", "", yamlHL{}},
 		{".github/workflows/build.yml", "", yamlHL{}},
+		{"Makefile", "", makeHL{}},
+		{"/src/GNUmakefile", "", makeHL{}},
+		{"rules.mk", "", makeHL{}},
 		{"notes.txt", "hello", nil},
 		{"tool", "#!/usr/bin/env python3", nil},
 	} {
@@ -111,5 +114,31 @@ func TestYAML(t *testing.T) {
 		{"  folded text", "..sssssssssss"},
 		{"after: 1", "KKKKK..n"},
 		{"...", "kkk"},
+	})
+}
+
+func TestMakefile(t *testing.T) {
+	runLines(t, makeHL{}, []hlCase{
+		{"# build", "#######"},
+		{"CC ?= gcc", "KK......."},
+		{"SRC := $(wildcard *.c) # sources", "KKK....$$kkkkkkkk....$.#########"},
+		{"OBJ = $(SRC:.c=.o)", "KKK...$$$$$$$$$$$$"},
+		{"export PATH := $(HOME)/bin", "kkkkkk.KKKK....$$$$$$$...."},
+		{".PHONY: all clean", "kkkkkk..........."},
+		{"all: app", "KKK....."},
+		{"app: $(OBJ) | dir", "KKK..$$$$$$......"},
+		{"\t@$(CC) -o $@ $^ \"$(LDFLAGS)\"", ".k$$$$$....$$.$$.s$$$$$$$$$$s"},
+		{"\techo $$HOME; \\", ".tttt.$$$$$$..."},
+		{"\t  ls # list", "......######"},
+		{"debug: CFLAGS += -g", "KKKKK..KKKKKK......"},
+		{"ifeq ($(OS),Windows_NT)", "kkkk..$$$$$............"},
+		{"else ifdef X", "kkkk.kkkkk.."},
+		{"endif", "kkkkk"},
+		{"define HELP", "kkkkkk.KKKK"},
+		{"Usage: $(MAKE) all", ".......$$$$$$$...."},
+		{"endef", "kkkkk"},
+		{"FILES = a.c \\", "KKKKK........"},
+		{"  b.c # more", "......######"},
+		{"x: ; echo hi", "K....tttt..."},
 	})
 }
